@@ -24,8 +24,6 @@
 
 从 200 阶起，还有一种只改动有限多行的构造。它分别处理 $n\equiv0,2\pmod4$，在远离改动的行上使用两段简单的对角线公式，再精确填补它们留下的列和符号。另有一种直接从 30 阶方阵出发的子群构造，覆盖部分倍数阶。[四的倍数](analytic/EVEN.md) · [除四余二](templates/ODD.md) · [30 阶的子群扩张](SUBGROUP.md)
 
-数学论证包括书面推导和可重跑的整数证书。Lean 4.19.0 验证了 28、30 阶的完整定理、两种四行带的拉丁性质、重复区块的排列性质，以及八份边界证书的系数和置换检查。全称存在性定理尚未整体形式化进 Lean。这里的核验是在本地完成的，整项结果仍待外部独立复核。公开的 MathDB 投稿仅涉及 30 阶。[四行带引理](extension/BandLatin.lean) · [核心证书的 Lean 检查](extension/CoreArithmetic.lean) · [30 阶公开投稿](https://mathdb.com/p/376131#s1)
+主定理 `GhafariWanless.conjecture3` 已在 Lean 4.19.0 中从源码编译通过。Lean 核验了 28 至 100 的全部 37 个偶数阶。对于八个无限族，Lean 证明了任意参数下方阵满足拉丁性质、任意两条横截都相交，并且每个格子都有一条避开它的横截。最后按模 16 的剩余类选取相应构造，得到对每个偶数阶的存在性定理。[全称定理](../GhafariWanless.lean) · [阶数覆盖](extension/OrderCoverage.lean) · [横截证书与实际方阵的连接](extension/WitnessCells.lean)
 
-从 `latin-square-30` 目录运行 `python3 general/verify_all.py`。如只运行 Python 部分，可加 `--python-only`。要直接计算任一 $n\ge102$ 的方阵或横截集，可运行 `python3 general/extension/instance.py cell 10002 0 0` 或 `python3 general/extension/instance.py check 10002`。本次使用之前安装的工具链和 Python 标准库。[完整复核日志](verification.txt) · [依赖清单](../DEPENDENCIES.md)
-
-另做了一次小阶验证成本对照。用原 30 阶生成器把完整方阵逐格展开为 Lean 源码，32 阶通过；100 阶的额外 Lean 运行在五分钟后中止。常规复核对包括 100 阶在内的全部 35 个小阶，均已完成精确整数证书检查。
+在仓库根目录运行 `lake build` 可从源码重建全称定理并检查其公理依赖。也可以运行 `python3 general/verify_all.py --lean /path/to/lean`，同时重跑 Python 检查。两个入口都使用已有的 Lean 4.19.0 和 Python 标准库。MathDB 收录了早期的 30 阶投稿和后续的全阶书面证明。[复核记录](verification.txt) · [依赖清单](../DEPENDENCIES.md) · [全阶投稿](https://mathdb.com/p/376131#s2)

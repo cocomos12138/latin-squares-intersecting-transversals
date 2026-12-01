@@ -2,9 +2,10 @@
 
 The certificate checkers use Python 3.9 or later and its standard library. To replay the Lean parts, use Lean 4.19.0 with its bundled standard library. The Lake manifest lists zero external packages. The optional order-30 search program uses a C++17 compiler. Running the proof checks does not require rebuilding the search program.
 
-From the repository root, run one of the following commands.
+The end-to-end formalization uses this same toolchain, bundled Lake, and Python standard library. No additional dependencies were installed. From the repository root, run one of the following commands.
 
 ```sh
+lake build
 python3 general/verify_all.py --python-only
 python3 general/verify_all.py --lean /absolute/path/to/lean
 ```

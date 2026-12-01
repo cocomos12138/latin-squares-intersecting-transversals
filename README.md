@@ -12,11 +12,13 @@ This repository presents a computer-assisted proof of Ghafari–Wanless Conjectu
 
 For the infinite families, write $n=2m$. Every transversal has total signed displacement $m$. Two disjoint transversals could attain at most $2m-1$ in total, because each of three rows has a unique cell of maximum displacement. This proves pairwise intersection. The explicit transversals settle the other property by choosing different columns somewhere among their choices in each row.
 
-Lean checks the two base orders, the row and column properties of the four-row bands, the repeated blocks, and the eight sets of affine core calculations. The written argument assembles these ingredients into the theorem for all orders. An end-to-end Lean formalization of that universal theorem remains open work. [Band lemmas](general/extension/BandLatin.lean) · [Block lemmas](general/extension/Bulk.lean) · [Core arithmetic](general/extension/CoreArithmetic.lean)
+Lean checks the two base orders, the row and column properties of the four-row bands, the repeated blocks, and the eight sets of affine core calculations. The Lean theorem `GhafariWanless.conjecture3` combines the 37 small orders with eight infinite families. For arbitrary even order at least 28 it produces a Latin square, proves intersection for every pair of transversals, and proves that each cell is missed by a transversal. Its transitive axioms are `propext`, `Classical.choice` and `Quot.sound`. [Main theorem](GhafariWanless.lean) · [No-pinned-entry proof](general/extension/WitnessAssembly.lean) · [Intersection proof](general/extension/IntersectionFamily.lean) [Band lemmas](general/extension/BandLatin.lean) · [Block lemmas](general/extension/Bulk.lean) · [Core arithmetic](general/extension/CoreArithmetic.lean)
 
 ## Reproduce the checks
 
-Run from the repository root with Python 3.9 or later. The Python checks use the standard library. To replay the Lean checks as well, place the Lean 4.19.0 executable on your PATH and run the first command below. The run ends with `All requested checks passed.` [Recorded output](general/verification.txt) · [Lean 4.19.0 releases](https://github.com/leanprover/lean4/releases/tag/v4.19.0)
+To build just the full theorem with Lean 4.19.0 and Python 3.9+, run `lake build` from the repository root. The build generates certificates from the included data, checks the statement and its axioms, and installs the checked modules in Lake’s local build directory. Other Lean files can then use `import GhafariWanless`.
+
+To also run the independent numerical checks, run from the repository root with Python 3.9 or later. The Python checks use the standard library. To replay the Lean checks as well, place the Lean 4.19.0 executable on your PATH and run the first command below. The run ends with `All requested checks passed.` [Recorded output](general/verification.txt) · [Lean 4.19.0 releases](https://github.com/leanprover/lean4/releases/tag/v4.19.0)
 
 ```sh
 python3 general/verify_all.py

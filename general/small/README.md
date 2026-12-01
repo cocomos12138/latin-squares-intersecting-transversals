@@ -13,3 +13,5 @@ A square starts as the cyclic addition table of order $n$. A band triple gives i
 The three Y digit rows are $2,0,1,1,…$; $0,2,0,2,…$; and $1,1,2,0,2,0,…$.
 
 Run `python3 general/small/small.py` from the project root. The program expands each square and calls [check_instance.py](../../check_instance.py), which checks permutation rows and columns, every witness and their empty common intersection, and the rowwise signed displacement bounds. In every instance a transversal's displacement sum is at least $n/2$, while the rowwise upper bound for a pair of disjoint transversals is $n-1$. Use `python3 general/small/small.py --export 32` to write the expanded order-32 instance to standard output.
+
+The full Lean build checks every one of these 35 orders. The generator supplies the expanded table, right inverses for each row, column and transversal, and row displacement bounds. Lean verifies these identities and both intersection properties by ordinary kernel reduction. The resulting existence theorems are combined with the order-28 and order-30 proofs. [Lean checker and soundness proofs](SmallReflection.lean) · [Certificate generator](lean_certificates.py)

@@ -3,11 +3,7 @@ X28: Latin, 3 valid transversals, empty intersection; disjoint pair would requir
 N30: Latin, 3 valid transversals, empty intersection; disjoint pair would require 30 but can reach at most 29
   N30.json SHA-256 f9feab402017fe2cd5292b8d9595abfb3f0bc4d893ecf1ae74c442e2404cb1f7
 G30: Latin; the two transversals in the reference are disjoint (negative control)
-Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
-'X28.exists_square' depends on axioms: [propext, Classical.choice, Quot.sound]
-'N30.exists_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 Lean checked Bulk.lean
-Lean checked BandLatin.lean
 'LatinExtension.Core.case17_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LatinExtension.Core.case26_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LatinExtension.Core.Aff.reduce_sound' depends on axioms: [propext, Quot.sound]
@@ -24,6 +20,58 @@ Lean checked BandLatin.lean
 'LatinExtension.Core.case23_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LatinExtension.Core.case24_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LatinExtension.Core.case26_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+'X28.exists_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean checked X28
+'N30.exists_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean checked N30
+Lean checked SmallOrder32
+Lean checked SmallOrder34
+Lean checked SmallOrder36
+Lean checked SmallOrder38
+Lean checked SmallOrder40
+Lean checked SmallOrder42
+Lean checked SmallOrder44
+Lean checked SmallOrder46
+Lean checked SmallOrder48
+Lean checked SmallOrder50
+Lean checked SmallOrder52
+Lean checked SmallOrder54
+Lean checked SmallOrder56
+Lean checked SmallOrder58
+Lean checked SmallOrder60
+Lean checked SmallOrder62
+Lean checked SmallOrder64
+Lean checked SmallOrder66
+Lean checked SmallOrder68
+Lean checked SmallOrder70
+Lean checked SmallOrder72
+Lean checked SmallOrder74
+Lean checked SmallOrder76
+Lean checked SmallOrder78
+Lean checked SmallOrder80
+Lean checked SmallOrder82
+Lean checked SmallOrder84
+Lean checked SmallOrder86
+Lean checked SmallOrder88
+Lean checked SmallOrder90
+Lean checked SmallOrder92
+Lean checked SmallOrder94
+Lean checked SmallOrder96
+Lean checked SmallOrder98
+Lean checked SmallOrder100
+Lean checked all 37 even orders from 28 through 100.
+'LatinExtension.Family.isLatin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean checked WFamily17 at every natural parameter.
+Lean checked WFamily19 at every natural parameter.
+Lean checked WFamily20 at every natural parameter.
+Lean checked WFamily21 at every natural parameter.
+Lean checked WFamily22 at every natural parameter.
+Lean checked WFamily23 at every natural parameter.
+Lean checked WFamily24 at every natural parameter.
+Lean checked WFamily26 at every natural parameter.
+'GhafariWanless.conjecture3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified the statement and axiom dependencies of GhafariWanless.conjecture3.
 32: 3 transversals with empty intersection; disjoint total would be >= 32, but is <= 31
 34: 3 transversals with empty intersection; disjoint total would be >= 34, but is <= 33
 36: 3 transversals with empty intersection; disjoint total would be >= 36, but is <= 35

@@ -1,0 +1,161 @@
+import Std
+
+namespace LatinExtension.Family
+
+inductive Slot where
+  | fixed
+  | swap (base shiftZone : Nat) (offset : Int) (high : Bool)
+  | band (useZ : Bool) (base shiftZone : Nat) (offset : Int) (i : Fin 4)
+  deriving DecidableEq, Repr
+
+def firstSize : Nat → Nat
+  | 17 => 8
+  | 19 => 9
+  | 20 => 10
+  | 21 => 10
+  | 22 => 11
+  | 23 => 11
+  | 24 => 12
+  | 26 => 13
+  | _ => 0
+
+def slot : Nat → Nat → Nat → Slot
+  | 17, 0, 2 => .band false 2 0 0 0
+  | 17, 0, 3 => .band false 2 0 0 1
+  | 17, 0, 4 => .band false 2 0 0 2
+  | 17, 0, 5 => .band false 2 0 0 3
+  | 17, 1, 5 => .band false 5 1 1 0
+  | 17, 1, 6 => .band false 5 1 1 1
+  | 17, 1, 7 => .band false 5 1 1 2
+  | 17, 1, 8 => .band false 5 1 1 3
+  | 17, 3, 5 => .band false 5 1 3 0
+  | 17, 3, 6 => .band false 5 1 3 1
+  | 17, 3, 7 => .band false 5 1 3 2
+  | 17, 3, 8 => .band false 5 1 3 3
+  | 19, 0, 2 => .band false 2 0 0 0
+  | 19, 0, 3 => .band false 2 0 0 1
+  | 19, 0, 4 => .band false 2 0 0 2
+  | 19, 0, 5 => .band false 2 0 0 3
+  | 19, 1, 0 => .swap 0 1 0 false
+  | 19, 1, 2 => .swap 0 1 0 true
+  | 19, 1, 6 => .band false 6 3 2 0
+  | 19, 1, 7 => .band false 6 3 2 1
+  | 19, 1, 8 => .band false 6 3 2 2
+  | 19, 1, 9 => .band false 6 3 2 3
+  | 19, 2, 5 => .band false 5 2 3 0
+  | 19, 2, 6 => .band false 5 2 3 1
+  | 19, 2, 7 => .band false 5 2 3 2
+  | 19, 2, 8 => .band false 5 2 3 3
+  | 20, 0, 2 => .band true 2 0 6 0
+  | 20, 0, 3 => .band true 2 0 6 1
+  | 20, 0, 4 => .band true 2 0 6 2
+  | 20, 0, 5 => .band true 2 0 6 3
+  | 20, 0, 6 => .band false 6 0 5 0
+  | 20, 0, 7 => .band false 6 0 5 1
+  | 20, 0, 8 => .band false 6 0 5 2
+  | 20, 0, 9 => .band false 6 0 5 3
+  | 20, 1, 6 => .band false 6 1 (-1) 0
+  | 20, 1, 7 => .band false 6 1 (-1) 1
+  | 20, 1, 8 => .band false 6 1 (-1) 2
+  | 20, 1, 9 => .band false 6 1 (-1) 3
+  | 20, 2, 5 => .band false 5 2 0 0
+  | 20, 2, 6 => .band false 5 2 0 1
+  | 20, 2, 7 => .band false 5 2 0 2
+  | 20, 2, 8 => .band false 5 2 0 3
+  | 21, 0, 1 => .band false 1 2 3 0
+  | 21, 0, 2 => .band false 1 2 3 1
+  | 21, 0, 3 => .band false 1 2 3 2
+  | 21, 0, 4 => .band false 1 2 3 3
+  | 21, 1, 1 => .swap 1 3 0 false
+  | 21, 1, 3 => .swap 1 3 0 true
+  | 21, 1, 4 => .swap 4 3 0 false
+  | 21, 1, 6 => .swap 4 3 0 true
+  | 21, 2, 6 => .band false 6 0 3 0
+  | 21, 2, 7 => .band false 6 0 3 1
+  | 21, 2, 8 => .band false 6 0 3 2
+  | 21, 2, 9 => .band false 6 0 3 3
+  | 21, 3, 7 => .band false 7 3 2 0
+  | 21, 3, 8 => .band false 7 3 2 1
+  | 21, 3, 9 => .band false 7 3 2 2
+  | 21, 3, 10 => .band false 7 3 2 3
+  | 22, 0, 1 => .swap 1 0 0 false
+  | 22, 0, 3 => .swap 1 0 0 true
+  | 22, 0, 7 => .band true 7 0 6 0
+  | 22, 0, 8 => .band true 7 0 6 1
+  | 22, 0, 9 => .band true 7 0 6 2
+  | 22, 0, 10 => .band true 7 0 6 3
+  | 22, 1, 1 => .band false 1 3 1 0
+  | 22, 1, 2 => .band false 1 3 1 1
+  | 22, 1, 3 => .band false 1 3 1 2
+  | 22, 1, 4 => .band false 1 3 1 3
+  | 22, 1, 5 => .band false 5 1 3 0
+  | 22, 1, 6 => .band false 5 1 3 1
+  | 22, 1, 7 => .band false 5 1 3 2
+  | 22, 1, 8 => .band false 5 1 3 3
+  | 22, 2, 7 => .band false 7 0 4 0
+  | 22, 2, 8 => .band false 7 0 4 1
+  | 22, 2, 9 => .band false 7 0 4 2
+  | 22, 2, 10 => .band false 7 0 4 3
+  | 23, 0, 4 => .band false 4 0 0 0
+  | 23, 0, 5 => .band false 4 0 0 1
+  | 23, 0, 6 => .band false 4 0 0 2
+  | 23, 0, 7 => .band false 4 0 0 3
+  | 23, 1, 1 => .swap 1 1 0 false
+  | 23, 1, 3 => .swap 1 1 0 true
+  | 23, 1, 4 => .band false 4 3 0 0
+  | 23, 1, 5 => .band false 4 3 0 1
+  | 23, 1, 6 => .band false 4 3 0 2
+  | 23, 1, 7 => .band false 4 3 0 3
+  | 23, 2, 3 => .swap 3 2 1 false
+  | 23, 2, 5 => .swap 3 2 1 true
+  | 23, 2, 7 => .band false 7 0 5 0
+  | 23, 2, 8 => .band false 7 0 5 1
+  | 23, 2, 9 => .band false 7 0 5 2
+  | 23, 2, 10 => .band false 7 0 5 3
+  | 23, 3, 9 => .swap 9 3 1 false
+  | 23, 3, 11 => .swap 9 3 1 true
+  | 24, 0, 2 => .band true 2 0 1 0
+  | 24, 0, 3 => .band true 2 0 1 1
+  | 24, 0, 4 => .band true 2 0 1 2
+  | 24, 0, 5 => .band true 2 0 1 3
+  | 24, 0, 7 => .band false 7 0 (-1) 0
+  | 24, 0, 8 => .band false 7 0 (-1) 1
+  | 24, 0, 9 => .band false 7 0 (-1) 2
+  | 24, 0, 10 => .band false 7 0 (-1) 3
+  | 24, 1, 5 => .swap 5 1 1 false
+  | 24, 1, 7 => .swap 5 1 1 true
+  | 24, 1, 8 => .band false 8 1 5 0
+  | 24, 1, 9 => .band false 8 1 5 1
+  | 24, 1, 10 => .band false 8 1 5 2
+  | 24, 1, 11 => .band false 8 1 5 3
+  | 24, 2, 8 => .band false 8 0 7 0
+  | 24, 2, 9 => .band false 8 0 7 1
+  | 24, 2, 10 => .band false 8 0 7 2
+  | 24, 2, 11 => .band false 8 0 7 3
+  | 24, 3, 0 => .swap 0 1 1 false
+  | 24, 3, 2 => .swap 0 1 1 true
+  | 26, 0, 5 => .band false 5 2 6 0
+  | 26, 0, 6 => .band false 5 2 6 1
+  | 26, 0, 7 => .band false 5 2 6 2
+  | 26, 0, 8 => .band false 5 2 6 3
+  | 26, 0, 9 => .band false 9 0 3 0
+  | 26, 0, 10 => .band false 9 0 3 1
+  | 26, 0, 11 => .band false 9 0 3 2
+  | 26, 0, 12 => .band false 9 0 3 3
+  | 26, 1, 6 => .swap 6 1 0 false
+  | 26, 1, 8 => .swap 6 1 0 true
+  | 26, 1, 9 => .swap 9 1 0 false
+  | 26, 1, 10 => .swap 10 1 1 false
+  | 26, 1, 11 => .swap 9 1 0 true
+  | 26, 1, 12 => .swap 10 1 1 true
+  | 26, 2, 4 => .band true 4 2 5 0
+  | 26, 2, 5 => .band true 4 2 5 1
+  | 26, 2, 6 => .band true 4 2 5 2
+  | 26, 2, 7 => .band true 4 2 5 3
+  | 26, 3, 2 => .band false 2 3 2 0
+  | 26, 3, 3 => .band false 2 3 2 1
+  | 26, 3, 4 => .band false 2 3 2 2
+  | 26, 3, 5 => .band false 2 3 2 3
+  | _, _, _ => .fixed
+
+end LatinExtension.Family

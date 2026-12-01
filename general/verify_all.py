@@ -9,6 +9,8 @@ import subprocess
 import sys
 import tempfile
 
+from verify_end_to_end import toolchain_executable
+
 
 GENERAL = Path(__file__).resolve().parent
 PROJECT = GENERAL.parent
@@ -34,14 +36,14 @@ def check_order_coverage():
 
 
 def check_lean(executable):
-    run(PROJECT / "verify.py", "--lean", str(executable))
+    run(PROJECT / "verify.py", "--python-only")
     with tempfile.TemporaryDirectory(prefix="latin-family-lean-") as build:
         env = dict(os.environ, LEAN_PATH=build)
-        for name in ["Bulk", "BandLatin"]:
-            subprocess.run([str(executable), "-o", str(Path(build) / f"{name}.olean"), f"{name}.lean"],
-                           cwd=EXTENSION, check=True, env=env)
-            print(f"Lean checked {name}.lean", flush=True)
+        subprocess.run([str(executable), "-o", str(Path(build) / "Bulk.olean"), "Bulk.lean"],
+                       cwd=EXTENSION, check=True, env=env)
+        print("Lean checked Bulk.lean", flush=True)
     run(EXTENSION / "verify_core_lean.py", "--lean", str(executable))
+    run(GENERAL / "verify_end_to_end.py", "--lean", str(executable))
 
 
 def main():
@@ -55,7 +57,7 @@ def main():
         lean = options.lean or (PORTABLE_LEAN if PORTABLE_LEAN.is_file() else shutil.which("lean"))
         if not lean:
             parser.error("use --lean for a Lean 4.19.0 executable or --python-only")
-        check_lean(Path(lean).resolve())
+        check_lean(toolchain_executable(lean))
     run(GENERAL / "small" / "small.py")
     run(EXTENSION / "check_family.py")
     check_order_coverage()
