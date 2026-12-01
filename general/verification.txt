@@ -1,0 +1,93 @@
+X28: Latin, 3 valid transversals, empty intersection; disjoint pair would require 28 but can reach at most 27
+  X28.json SHA-256 9f000149753568ceee1ff16a97f25a6c8a809a6c8765b466364abdc206cf872a
+N30: Latin, 3 valid transversals, empty intersection; disjoint pair would require 30 but can reach at most 29
+  N30.json SHA-256 f9feab402017fe2cd5292b8d9595abfb3f0bc4d893ecf1ae74c442e2404cb1f7
+G30: Latin; the two transversals in the reference are disjoint (negative control)
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+'X28.exists_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N30.exists_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean checked Bulk.lean
+Lean checked BandLatin.lean
+'LatinExtension.Core.case17_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinExtension.Core.case26_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinExtension.Core.Aff.reduce_sound' depends on axioms: [propext, Quot.sound]
+'LatinExtension.Core.Aff.strict_sound' depends on axioms: [propext]
+'LatinExtension.Core.Aff.reduce_sound' depends on axioms: [propext, Quot.sound]
+'LatinExtension.Core.Aff.residue_sound' depends on axioms: [propext]
+'LatinExtension.Core.squareDelta_sound' depends on axioms: [propext, Quot.sound]
+'LatinExtension.Core.windows_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinExtension.Core.case17_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinExtension.Core.case19_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinExtension.Core.case20_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinExtension.Core.case21_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinExtension.Core.case22_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinExtension.Core.case23_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinExtension.Core.case24_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatinExtension.Core.case26_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+32: 3 transversals with empty intersection; disjoint total would be >= 32, but is <= 31
+34: 3 transversals with empty intersection; disjoint total would be >= 34, but is <= 33
+36: 3 transversals with empty intersection; disjoint total would be >= 36, but is <= 35
+38: 3 transversals with empty intersection; disjoint total would be >= 38, but is <= 37
+40: 3 transversals with empty intersection; disjoint total would be >= 40, but is <= 39
+42: 4 transversals with empty intersection; disjoint total would be >= 42, but is <= 41
+44: 4 transversals with empty intersection; disjoint total would be >= 44, but is <= 43
+46: 3 transversals with empty intersection; disjoint total would be >= 46, but is <= 45
+48: 3 transversals with empty intersection; disjoint total would be >= 48, but is <= 47
+50: 3 transversals with empty intersection; disjoint total would be >= 50, but is <= 49
+52: 3 transversals with empty intersection; disjoint total would be >= 52, but is <= 51
+54: 3 transversals with empty intersection; disjoint total would be >= 54, but is <= 53
+56: 3 transversals with empty intersection; disjoint total would be >= 56, but is <= 55
+58: 4 transversals with empty intersection; disjoint total would be >= 58, but is <= 57
+60: 3 transversals with empty intersection; disjoint total would be >= 60, but is <= 59
+62: 3 transversals with empty intersection; disjoint total would be >= 62, but is <= 61
+64: 3 transversals with empty intersection; disjoint total would be >= 64, but is <= 63
+66: 3 transversals with empty intersection; disjoint total would be >= 66, but is <= 65
+68: 3 transversals with empty intersection; disjoint total would be >= 68, but is <= 67
+70: 3 transversals with empty intersection; disjoint total would be >= 70, but is <= 69
+72: 3 transversals with empty intersection; disjoint total would be >= 72, but is <= 71
+74: 3 transversals with empty intersection; disjoint total would be >= 74, but is <= 73
+76: 3 transversals with empty intersection; disjoint total would be >= 76, but is <= 75
+78: 3 transversals with empty intersection; disjoint total would be >= 78, but is <= 77
+80: 3 transversals with empty intersection; disjoint total would be >= 80, but is <= 79
+82: 4 transversals with empty intersection; disjoint total would be >= 82, but is <= 81
+84: 3 transversals with empty intersection; disjoint total would be >= 84, but is <= 83
+86: 5 transversals with empty intersection; disjoint total would be >= 86, but is <= 85
+88: 3 transversals with empty intersection; disjoint total would be >= 88, but is <= 87
+90: 3 transversals with empty intersection; disjoint total would be >= 90, but is <= 89
+92: 3 transversals with empty intersection; disjoint total would be >= 92, but is <= 91
+94: 4 transversals with empty intersection; disjoint total would be >= 94, but is <= 93
+96: 3 transversals with empty intersection; disjoint total would be >= 96, but is <= 95
+98: 3 transversals with empty intersection; disjoint total would be >= 98, but is <= 97
+100: 3 transversals with empty intersection; disjoint total would be >= 100, but is <= 99
+n = 34 + 16t, all t >= 4: 5 witness templates, core min -12, max 18, 3 singleton maxima
+n = 38 + 16t, all t >= 4: 4 witness templates, core min -14, max 20, 3 singleton maxima
+n = 40 + 16t, all t >= 4: 4 witness templates, core min -15, max 21, 3 singleton maxima
+n = 42 + 16t, all t >= 4: 4 witness templates, core min -16, max 22, 3 singleton maxima
+n = 44 + 16t, all t >= 4: 4 witness templates, core min -17, max 23, 3 singleton maxima
+n = 46 + 16t, all t >= 4: 5 witness templates, core min -18, max 24, 3 singleton maxima
+n = 48 + 16t, all t >= 4: 5 witness templates, core min -19, max 25, 3 singleton maxima
+n = 52 + 16t, all t >= 4: 5 witness templates, core min -21, max 27, 3 singleton maxima
+Coverage: all even n >= 28; infinite progressions alone cover every even n >= 102.
+All 102 rows and columns passed. Displacement bounds: -46, 52, 101.
+Order 102: 4 valid transversals, no common cell.
+All 104 rows and columns passed. Displacement bounds: -47, 53, 103.
+Order 104: 4 valid transversals, no common cell.
+All 106 rows and columns passed. Displacement bounds: -48, 54, 105.
+Order 106: 4 valid transversals, no common cell.
+All 108 rows and columns passed. Displacement bounds: -49, 55, 107.
+Order 108: 4 valid transversals, no common cell.
+All 110 rows and columns passed. Displacement bounds: -50, 56, 109.
+Order 110: 5 valid transversals, no common cell.
+All 112 rows and columns passed. Displacement bounds: -51, 57, 111.
+Order 112: 5 valid transversals, no common cell.
+All 114 rows and columns passed. Displacement bounds: -52, 58, 113.
+Order 114: 5 valid transversals, no common cell.
+All 116 rows and columns passed. Displacement bounds: -53, 59, 115.
+Order 116: 5 valid transversals, no common cell.
+Order 10002: 5 valid transversals, no common cell.
+Four symbolic witnesses verified for all odd m >= 100.
+4 witnesses certified for every even m >= 100 (n = 2m).
+n=10080: three valid witnesses, empty common intersection, padded bounds checked
+n=10110: three valid witnesses, empty common intersection, padded bounds checked
+n=10230: three valid witnesses, empty common intersection, padded bounds checked
+All requested checks passed.

@@ -1,0 +1,8 @@
+X28: Latin, 3 valid transversals, empty intersection; disjoint pair would require 28 but can reach at most 27
+  X28.json SHA-256 9f000149753568ceee1ff16a97f25a6c8a809a6c8765b466364abdc206cf872a
+N30: Latin, 3 valid transversals, empty intersection; disjoint pair would require 30 but can reach at most 29
+  N30.json SHA-256 f9feab402017fe2cd5292b8d9595abfb3f0bc4d893ecf1ae74c442e2404cb1f7
+G30: Latin; the two transversals in the reference are disjoint (negative control)
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+'X28.exists_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N30.exists_square' depends on axioms: [propext, Classical.choice, Quot.sound]
